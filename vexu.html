@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Rajdhani', sans-serif;
+      background: linear-gradient(180deg, #0a0a0f, #1a1a2e);
+      color: #e0e0e0;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #111;
+      border-bottom: 2px solid #ff2e2e;
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+    }
+
+    .background-lines {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: transparent;
+      box-shadow: 
+        0 0 50px rgba(255, 46, 46, 0.1),
+        0 20px 60px rgba(255, 46, 46, 0.08),
+        0 -20px 60px rgba(255, 46, 46, 0.08),
+        0 40px 70px rgba(255, 46, 46, 0.06),
+        0 -40px 70px rgba(255, 46, 46, 0.06);
+      filter: blur(8px);
+      animation: breatheAndFlow 15s infinite ease-in-out;
+      transform: translateY(-50%) scaleX(1.5) skewX(20deg);
+      z-index: 0;
+    }
+
+    @keyframes breatheAndFlow {
+      0% {
+        transform: translateY(-50%) scaleX(1.5) skewX(20deg) translateX(-20%);
+        opacity: 0.7;
+      }
+      25% {
+        transform: translateY(-40%) scaleX(1.3) skewX(15deg) translateX(0%);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-50%) scaleX(1.5) skewX(20deg) translateX(20%);
+        opacity: 0.7;
+      }
+      75% {
+        transform: translateY(-60%) scaleX(1.3) skewX(15deg) translateX(0%);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-50%) scaleX(1.5) skewX(20deg) translateX(-20%);
+        opacity: 0.7;
+      }
+    }
+
+    header h1 {
+      font-size: 4rem;
+      color: #ff2e2e;
+      letter-spacing: 5px;
+      text-shadow:
+        0 0 10px rgba(255, 50, 50, 0.8),
+        0 0 20px rgba(255, 50, 50, 0.7),
+        0 0 30px rgba(255, 50, 50, 0.6),
+        0 0 40px rgba(255, 50, 50, 0.5);
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+    }
+
+    header .sweep-effect {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 250%;
+      height: 100%;
+      background: rgba(255, 46, 46, 0.1);
+      box-shadow: 0 0 50px rgba(255, 46, 46, 0.5);
+      transform: skewX(-30deg);
+      animation: sweep 2s forwards ease-in;
+      z-index: 1;
+    }
+
+    @keyframes sweep {
+      0% {
+        left: -150%;
+        opacity: 1;
+      }
+      100% {
+        left: 100%;
+        opacity: 0;
+        display: none;
+      }
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: rgba(20, 20, 30, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 50, 50, 0.4);
+    }
+
+    h2 {
+      color: #ff4747;
+      border-left: 5px solid #ff4747;
+      padding-left: 10px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+
+    /* Estilos para las imágenes de la galería */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    
+    .gallery-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .gallery-item.reverse {
+        flex-direction: row-reverse;
+    }
+
+    .gallery-item img {
+      width: 40%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 40, 40, 0.5),
+                  0 0 30px rgba(255, 40, 40, 0.3),
+                  0 0 60px rgba(255, 40, 40, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item p {
+        flex: 1;
+        margin: 0;
+    }
+    
+    .inspiration-gallery {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .inspiration-gallery img {
+      width: 50%;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 40, 40, 0.5),
+                  0 0 30px rgba(255, 40, 40, 0.3),
+                  0 0 60px rgba(255, 40, 40, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery img:hover, .inspiration-gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 60, 60, 0.8),
+                  0 0 50px rgba(255, 60, 60, 0.6),
+                  0 0 100px rgba(255, 60, 60, 0.3);
+    }
+
+    /* Estilos para la nueva sección de Aplicaciones */
+    .applications-grid {
+      display: grid;
+      grid-template-columns: 1fr; /* Una columna por defecto */
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .application-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      background: rgba(30, 30, 40, 0.7);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 50, 50, 0.2);
+    }
+
+    .application-item img {
+      max-width: 180px; /* Tamaño de las imágenes para esta sección */
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 12px rgba(255, 40, 40, 0.4),
+                  0 0 25px rgba(255, 40, 40, 0.2),
+                  0 0 50px rgba(255, 40, 40, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .application-item img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 60, 60, 0.7),
+                  0 0 40px rgba(255, 60, 60, 0.5),
+                  0 0 80px rgba(255, 60, 60, 0.2);
+    }
+
+    .application-item p {
+      text-align: center; /* Centrar el texto para los párrafos de aplicaciones */
+      font-size: 1rem;
+    }
+
+    /* Media Queries para diseño responsivo */
+    @media (max-width: 768px) {
+        .gallery-item {
+            flex-direction: column;
+        }
+        .gallery-item img {
+            width: 100%;
+            max-width: none;
+        }
+    }
+    
+    @media (min-width: 600px) {
+      .applications-grid {
+        grid-template-columns: 1fr 1fr; /* Dos columnas en pantallas medianas */
+      }
+    }
+
+    @media (min-width: 900px) {
+      .applications-grid {
+        grid-template-columns: 1fr 1fr 1fr 1fr; /* Cuatro columnas en pantallas grandes */
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      border-top: 2px solid #ff2e2e;
+      background: #111;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="background-lines"></div>
+    <div class="sweep-effect"></div>
+    <h1>VEXU</h1>
+  </header>
+
+  <section>
+    <h2>Introducción</h2>
+    <p>
+      Vexu es más que una marca de ropa; es el resultado de una idea insólita, nacida en un entorno tan cotidiano como un simple bus de transporte público. En ese instante, comprendimos el potencial de fusionar la moda con la tecnología para crear algo realmente innovador.
+    </p>
+    <p>
+      Nuestro objetivo es transformar la forma en que nos vestimos, llevando la tecnología vestible a un nuevo nivel. Nuestros abrigos inteligentes son el fruto de una pasión por la innovación. Cada prenda está equipada con sensores que miden tu ritmo cardíaco, oxígeno en sangre y pasos, brindándote información valiosa sobre tu bienestar en tiempo real.
+    </p>
+    <p>
+      Esto es posible gracias a un sistema integrado con una placa Arduino Omega, que sirve como el cerebro de cada abrigo, permitiendo que los sensores y el software se comuniquen de manera fluida y precisa.
+    </p>
+
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://scontent.fgye25-1.fna.fbcdn.net/v/t39.30808-6/548289856_122104549671010646_8988108243657154737_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGEt3Yk_3J7Iq8WlfidmizwDYOWXnyEl00Ng5ZefISXTYqBMGxBBzTfn9291qSFL87WWDDeHz12NSxHci-Xyvz0&_nc_ohc=r3SWukcXvVMQ7kNvwH7oWDe&_nc_oc=Adls05XidYyuHV9C_yHrZBGTH3xoq3XQ0qtfr1pNU4nyOQFJ-718OAsdNk-vZ8fcpe8&_nc_zt=23&_nc_ht=scontent.fgye25-1.fna&_nc_gid=KO3nityTS1ke7hEVFffJuQ&oh=00_AfcwFTha0b_LL244jAxCpkq527ABpReAPzybL6IjLMQn3w&oe=690B35B1 " alt="Abrigo Vexu 1">
+        <p>
+          Este es el primer prototipo de abrigo inteligente. A pesar de su diseño sencillo, fue el punto de partida para la integración de los componentes tecnológicos, demostrando que es posible combinar funcionalidad y estilo en una sola prenda.
+        </p>
+      </div>
+
+      <div class="gallery-item reverse">
+        <img src="https://scontent.fgye15-1.fna.fbcdn.net/v/t39.30808-6/548978935_122104634853010646_8286993922811952892_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHCyOKP9vSd_fpdMr-8HGwf8ONtvkvLyQDw422-S8vJAIAsKcBlgaxNKOQ_NOmG2ls753v3aDxkXHuIXCPwG0-F&_nc_ohc=bAMnKiEro_MQ7kNvwFdSnU6&_nc_oc=Admyf-t_bmIeAx1QynEQpIN6jEOpbKLhV_2myGgLoZfW15yRwkrs3Ivxkyyad-3KIgo&_nc_zt=23&_nc_ht=scontent.fgye15-1.fna&_nc_gid=IBIs4wrwyEB0HhqmDY9zAQ&oh=00_Afc3VfK6S4Oz170ksK_BkcInqZdT9UlOWVt-EBAAuuyJrw&oe=690B3375" alt="Abrigo Vexu 2">
+        <p>
+          En este modelo se perfeccionó el diseño, optimizando la ubicación de los sensores y la placa Arduino para una mayor comodidad y discreción. Representa un paso adelante en la usabilidad y la estética.
+        </p>
+      </div>
+      
+      <div class="gallery-item">
+        <img src="https://scontent.fgye15-1.fna.fbcdn.net/v/t39.30808-6/550867550_122104634223010646_8871734307189878902_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFafLEviCXMZpALRKDnkG_1LDhRZfMDhoksOFFl8wOGiWItue1uUagd9xnAjFAHqNiDri8Skn7TZO9FiPXb1A78&_nc_ohc=ErX_vYXUbTAQ7kNvwGHETVD&_nc_oc=AdlqhO3b6jl-9tj6X0ZBR12SSsNJP5YR5xUH5LCk-qOI7zK3qQsU8Pk7jPqxbW_82RU&_nc_zt=23&_nc_ht=scontent.fgye15-1.fna&_nc_gid=TGSOePG6_niUm6J5L-eqwQ&oh=00_AfckJkjmg2iOpcNZtXM4fyXJLjPNyONU43Pcq7cF-mpZiA&oe=690B40F2" alt="Abrigo Vexu 3">
+        <p>
+          Este es el modelo final de nuestra primera colección. La integración de los componentes es casi imperceptible, logrando un equilibrio perfecto entre la moda, el bienestar y la tecnología. 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicaciones</h2>
+    <div class="applications-grid">
+      <div class="application-item">
+        <img src="https://scontent.fgye15-1.fna.fbcdn.net/v/t39.30808-6/548136602_122104623579010646_6181544273987604493_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEG9CtgTPanC6zQqaHrdF9Lyob62zarLe7KhvrbNqst7pYkZjm_YPFqHqWqxlzq01eEo5LB_-_dKgW-ADM-G101&_nc_ohc=w99qbxCcE0UQ7kNvwFA4eDs&_nc_oc=AdmHLWGVRQZc2z39zTk7daRjqyM6nx1o_wUGP8elxrwyxRaA4t9y77tFGrYFjmuMlQU&_nc_zt=23&_nc_ht=scontent.fgye15-1.fna&_nc_gid=DyZYhRt4Cwu6FYVhhYxCmw&oh=00_AfeF9-GkYn6r-__PUJd6HBcRESPvc9fbo3be4Hcvr8jpew&oe=690B1871" alt="Arduino Omega Arcane">
+        <p>El Arduino Omega es una herramienta versátil que permite integrar distintos sensores y procesar datos de manera rápida y sencilla. Su principal ventaja es que puede ser programado para adaptarse a diferentes necesidades, desde proyectos educativos hasta aplicaciones en salud y deporte, ofreciendo una plataforma económica y accesible para la innovación tecnológica.</p>
+      </div>
+      <div class="application-item">
+        <img src=" https://scontent.fgye15-1.fna.fbcdn.net/v/t39.30808-6/550777171_122104623045010646_2502051473961156034_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeE-rAtZWWTofROjHw0a7FstMqDevGzOLI0yoN68bM4sjQwgecIxrX3vmYAEM9QHmC4S1dYQNqC70hwo1DukEiM5&_nc_ohc=__T6vvqI93gQ7kNvwGlIRuJ&_nc_oc=AdnyckQW_2gamg4vymxXYLFyPZynueV81MEq1Vz08jWkTq9s7Dhbp6_ShSpIz92MOOQ&_nc_zt=23&_nc_ht=scontent.fgye15-1.fna&_nc_gid=mDGM-UrjMel358Wl3OTGGg&oh=00_AffO1fL_KgaOTtdDqKKsDbtGddlfxzJ6kAGv6nT2YfY0ig&oe=690B2162" alt="Ritmo Cardíaco Arcane">
+        <p>El sensor de ritmo cardíaco es muy útil en la vida cotidiana porque permite conocer el estado del corazón en tiempo real. Con él se pueden detectar alteraciones como latidos irregulares o monitorear la intensidad del ejercicio físico, lo que ayuda a cuidar la salud y mejorar el rendimiento deportivo de manera segura.</p>
+      </div>
+      <div class="application-item">
+        <img src="https://scontent.fgye18-1.fna.fbcdn.net/v/t39.30808-6/548634084_122104627557010646_4339541724477598928_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGfxUqFJClGtEJArGlUq7mPz09ltLaX57XPT2W0tpfntfowxH7QsxqO4hE7-4lEtvkpg0FazwsNkW0wTY6Zgk45&_nc_ohc=QKw8JVVsLnYQ7kNvwFTWJDq&_nc_oc=AdmCVR1ZczBez5r7AW51k5-AWktZFbLEQ12Q6MHUjzErwSyrvqKCFcUN3eSGJ_48wq8&_nc_zt=23&_nc_ht=scontent.fgye18-1.fna&_nc_gid=Bkteq9SLfI-OUXYXYq1kWQ&oh=00_Aff02zsUsU1QIP-xdIHSqzKUKzHy3hIcZqSFmL4m3_JOww&oe=690B1A7C" alt="Oxígeno en Sangre Arcane">
+        <p>El sensor de oxígeno en sangre (SpO₂) es fundamental porque mide la saturación de oxígeno en el cuerpo, un indicador clave del bienestar general. En la vida diaria es valioso para personas con problemas respiratorios, para monitorear la calidad del sueño o incluso en situaciones deportivas donde se requiere saber cómo responde el cuerpo al esfuerzo.</p>
+      </div>
+      <div class="application-item">
+        <img src="https://scontent.fgye18-1.fna.fbcdn.net/v/t39.30808-6/549284147_122104622145010646_8752048647649547670_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGemHJGorJ--PDMK-8bsljoJ_xtaOpLkS8n_G1o6kuRLxAxoxLv_RVN3FaWsYGlV-vDyuF9hSSnwIy5phTjCH1c&_nc_ohc=Xz6nBAErrNoQ7kNvwHQ1DtL&_nc_oc=AdlxDr9abQjYTW1lDt7a5RiaBgk5jpFNyCSBr46vzEgVUvCJ7OYE9LPJyKYFyP3i_qM&_nc_zt=23&_nc_ht=scontent.fgye18-1.fna&_nc_gid=xNERycuSeLXwJisdDSaXAg&oh=00_Afehxtglt8R5q75vEUythV4Da-Gxl-7m_RWRCB7mcCPErA&oe=690B21AB" alt="Acelerómetro Arcane">
+        <p>El acelerómetro funciona como un medidor de movimiento y es muy bueno para registrar pasos, detectar caídas o analizar la actividad física. En la vida cotidiana motiva a mantenerse activo, ayuda a prevenir el sedentarismo y se convierte en un aliado para quienes buscan llevar un control más detallado de su estilo de vida saludable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Inspiración</h2>
+    <p>
+      Al igual que mundos fantásticos como los de los videojuegos o estilos artísticos como Arcane, Vexu busca transmitir una estética inmersiva que mezcle lo tecnológico con lo humano. Cada detalle, desde los tonos rojos y negros de nuestras prendas hasta la integración de sensores, refleja esta fusión.
+    </p>
+    <div class="inspiration-gallery">
+      <img src="https://scontent.fgye25-1.fna.fbcdn.net/v/t39.30808-6/549557970_122104639029010646_6123238239203239815_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeETT_YYj4N1YGMF5EM20rFBtlrnQe8Kj5u2WudB7wqPm3t2BV3tblfEAQsRkJyFi_7DBObBSX1wv94ItCog5vg8&_nc_ohc=_52Y8jVCqIMQ7kNvwFcKbGv&_nc_oc=AdnzZ2LMAVwVni1i-ro0KDa8yGReg5p9yg0rbvpSoNbMirmL8ZQ-eY5sHWx4qyGNTWk&_nc_zt=23&_nc_ht=scontent.fgye25-1.fna&_nc_gid=aM-h87h_PNasP7JrmZ_kzA&oh=00_Affdtj20UllKCjtE8Yn2N-WMRZyWA6PhnJfSpZO4OEG0NQ&oe=690B1E79" alt="Estética futurista" style="width: 35%; max-width: 280px;" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Conclusión</h2>
+    <p>
+      Al elegir un abrigo Vexu, no solo estás adquiriendo una pieza de moda de vanguardia, sino que también estás apoyando una visión y un sueño. Cada compra es una ayuda directa para un joven que, impulsado por una idea audaz, busca seguir adelante y construir un futuro donde la tecnología y la moda convivan en armonía.
+    </p>
+    <p style="font-weight:600; color:#ff4747; font-size:1.2rem;">
+                               Viste el futuro, viste Vexu.
+    </p>
+  </section>
+     <div class="inspiration-gallery">
+      <img src=" https://scontent.fgye15-1.fna.fbcdn.net/v/t39.30808-6/549973181_122104642617010646_3268455143690347297_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH27US6WPPeW4O71AA9mFNU83m3_SmE_W7zebf9KYT9biOKouqbA0HkFozImOA1NbYdnw_FsuGZdFaEmK3gN8ih&_nc_ohc=7OS1h6BFyKEQ7kNvwF76I9D&_nc_oc=AdmzXeOac0MV7jM0sCNX-mK7Qxi_cwGVavmUZ25-xqPFdjf-JpUtMZrXCgTvNTFJGtM&_nc_zt=23&_nc_ht=scontent.fgye15-1.fna&_nc_gid=5SHEShakOraP57KpUPXJag&oh=00_AfchE8v6FYnGcClqg9PNatIFn66k4Q3CdxUDtgsXTaqR5Q&oe=690B3B68" alt="Estética futurista" style="width: 35%; max-width: 280px;" />
+    </div>
+  </section>
+    <p style="font-weight:600; color:#ff4747; font-size:1.2rem;">
+                            
+    </p>
+  </section>
+
+  <footer>
+    © 2025 Vexu - Moda y tecnología en perfecta armonía
+  </footer>
+</body>
+</html>
